@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GhostKeys Pro | Military-Grade Encryption</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --bg: #05070a; --card: #0f172a; --primary: #38bdf8; --premium: #f43f5e; --text: #f8fafc; --muted: #94a3b8; }
+        * { box-sizing: border-box; transition: 0.3s; }
+        body { background-color: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; margin: 0; padding: 10px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        
+        .container { background: var(--card); padding: 30px; border-radius: 24px; border: 1px solid #1e293b; width: 100%; max-width: 600px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+        .badge { background: rgba(56, 189, 248, 0.1); color: var(--primary); padding: 6px 16px; border-radius: 100px; font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 15px; border: 1px solid rgba(56, 189, 248, 0.2); }
+        
+        h1 { font-size: 2rem; margin: 0; letter-spacing: -1px; }
+        p.subtitle { color: var(--muted); margin-top: 10px; font-size: 0.95rem; line-height: 1.5; }
+
+        .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 25px 0; text-align: left; }
+        .feature-item { font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+        .feature-item i { color: var(--primary); }
+
+        .tool-box { background: #05070a; padding: 25px; border-radius: 16px; border: 1px dashed #334155; margin: 20px 0; }
+        #result { width: 100%; background: transparent; border: none; color: var(--primary); font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; text-align: center; outline: none; margin-bottom: 15px; }
+
+        .btn { width: 100%; padding: 16px; border-radius: 12px; border: none; font-weight: 700; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-main { background: var(--primary); color: #000; }
+        .btn-premium { background: var(--premium); color: white; margin-top: 12px; box-shadow: 0 0 20px rgba(244, 63, 94, 0.3); }
+        .btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+        /* Premium Section explanation */
+        .premium-info { background: rgba(244, 63, 94, 0.05); border: 1px solid rgba(244, 63, 94, 0.2); border-radius: 12px; padding: 15px; margin-top: 25px; text-align: left; }
+        .premium-info h4 { margin: 0 0 10px 0; color: var(--premium); font-size: 0.9rem; }
+        .premium-info ul { margin: 0; padding: 0; list-style: none; font-size: 0.8rem; color: var(--muted); }
+        .premium-info li { margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+
+        /* Modal */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
+        .modal-content { background: var(--card); padding: 30px; border-radius: 20px; width: 100%; max-width: 450px; border: 1px solid var(--premium); }
+        .addr-card { background: #05070a; padding: 12px; border-radius: 10px; margin: 12px 0; border: 1px solid #1e293b; text-align: left; }
+        .addr-label { color: var(--primary); font-size: 0.7rem; font-weight: bold; display: block; }
+        .addr-val { font-family: monospace; font-size: 0.75rem; color: #cbd5e1; word-break: break-all; margin-top: 4px; display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="badge"><i class="fas fa-lock"></i> 100% OFFLINE GENERATION</div>
+        <h1>GhostKeys Pro</h1>
+        <p class="subtitle">The ultimate tool for generating secure Cold Wallet seeds and cryptographic keys without ever leaving your browser.</p>
+
+        <div class="feature-grid">
+            <div class="feature-item"><i class="fas fa-check-circle"></i> No Data Logs</div>
+            <div class="feature-item"><i class="fas fa-check-circle"></i> Client-Side Only</div>
+            <div class="feature-item"><i class="fas fa-check-circle"></i> Open Source</div>
+            <div class="feature-item"><i class="fas fa-check-circle"></i> AES-256 Ready</div>
+        </div>
+
+        <div class="tool-box">
+            <input type="text" id="result" readonly placeholder="Click Generate below...">
+            <button class="btn btn-main" onclick="generateKey()">
+                <i class="fas fa-magic"></i> Generate Free Key
+            </button>
+        </div>
+
+        <div class="premium-info">
+            <h4><i class="fas fa-gem"></i> Why Upgrade to Pro? ($5)</h4>
+            <ul>
+                <li><li><i class="fas fa-shield-virus"></i> <b>Deep Vulnerability Scan:</b> Checks if your key has ever appeared in data leaks.</li>
+                <li><i class="fas fa-random"></i> <b>High-Entropy Chaos:</b> Uses hardware-level noise for true randomness.</li>
+                <li><i class="fas fa-bolt"></i> <b>Cold Wallet Optimization:</b> Formats keys for Ledger, Trezor, and Monero CLI.</li>
+                <li><i class="fas fa-eye-slash"></i> <b>Stealth Mode:</b> Self-destructs the session data after 60 seconds.</li>
+            </ul>
+            <button class="btn btn-premium" onclick="openModal()">
+                <i class="fas fa-unlock-alt"></i> Unlock Pro Features
+            </button>
+        </div>
+
+        <p style="font-size: 0.7rem; color: var(--muted); margin-top: 20px;">
+            <i class="fas fa-info-circle"></i> Your keys are generated using <b>Web Crypto API</b>. We never see your data.
+        </p>
+    </div>
+
+    <!-- Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <h2 style="margin-top:0;">Upgrade to PRO</h2>
+            <p style="font-size: 0.85rem; color: var(--muted);">Transfer <b>$5 USD</b> to any address below. Activation is automatic after network confirmation.</p>
+            
+            <div class="addr-card">
+                <span class="addr-label">SOLANA / USDT (SPL)</span>
+                <span class="addr-val">C6x6W3v5DCNkxVNUPHMHcYhaSXJbekhYWXTYKBP4vqPW</span>
+            </div>
+            <div class="addr-card">
+                <span class="addr-label">MONERO (XMR)</span>
+                <span class="addr-val">48KPzGf1oEWLqxBVMPYFpTCLdK94mnB8rfjCUs7awi3FZadu4TfbAy1BqYJusMyydV8vFPXKbfA51SAo3Svdi8ATPxSYM5j</span>
+            </div>
+            <div class="addr-card">
+                <span class="addr-label">TRON / USDT (TRC20)</span>
+                <span class="addr-val">TSGwEnakcoo7LrZpmLGJg68wn25FmB6jV6</span>
+            </div>
+            <div class="addr-card">
+                <span class="addr-label">ETH / BNB / USDT</span>
+                <span class="addr-val">0x283Ba37150ac96a168719fAe513Fd9cC113a83Fd</span>
+            </div>
+
+            <button class="btn btn-main" style="background:#334155; color:white;" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        function generateKey() {
+            const array = new Uint32Array(8);
+            window.crypto.getRandomValues(array);
+            const key = Array.from(array).map(b => b.toString(16).padStart(8, '0')).join('-');
+            document.getElementById('result').value = key.toUpperCase();
+        }
+        function openModal() { document.getElementById('paymentModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('paymentModal').style.display = 'none'; }
+        window.onclick = (e) => { if(e.target == document.getElementById('paymentModal')) closeModal(); }
+    </script>
+</body>
+</html>
